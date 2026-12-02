@@ -1,0 +1,33 @@
+name: YARA rule compilation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    - cron: '43 3 * * 2'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compile:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install YARA
+        run: |
+          sudo apt-get update
+          sudo apt-get install --no-install-recommends -y yara
+      - name: Compile tracked rules
+        shell: bash
+        run: |
+          while IFS= read -r -d '' rule; do
+            printf 'Compiling %s\n' "$rule"
+            yarac "./$rule" "$RUNNER_TEMP/compiled.yarc"
+          done < <(git ls-files -z -- '*.yar' '*.yara')
