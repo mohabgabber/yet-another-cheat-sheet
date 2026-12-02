@@ -47,3 +47,7 @@ The broad rule flags anything containing `LABCFG/1`, including the near-match wi
 `examples/1-trojan-sinowal.yar` is an additional rule-reading example. It uses a parsed PDB path as a condition because the original `$pdb` string was missing. Its recorded SHA-256 is metadata. The exercise above uses synthetic files, and the tutorial includes no Sinowal sample for validating that historical rule.
 
 [YARA command-line guide](https://yara.readthedocs.io/en/stable/commandline.html) · [Writing YARA rules](https://yara.readthedocs.io/en/stable/writingrules.html)
+
+## License
+
+Original project material is licensed under the [GNU General Public License, version 3 only](LICENSE) (GPL-3.0-only). See the [copyright notice and scope](COPYRIGHT.md).
